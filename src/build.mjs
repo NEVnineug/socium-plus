@@ -845,8 +845,12 @@ ${C.leadSection()}`,
 /* ======================================================================
    404
    ====================================================================== */
+// 404.html is served at any URL depth, so it needs absolute links.
+// SITE_BASE is the path the site is served from: '/' on the real domain,
+// '/<repo>/' on GitHub Pages (set by .github/workflows/static.yml).
+const SITE_BASE = ((process.env.SITE_BASE || '/').replace(/\/*$/, '/')).replace(/^\/*/, '/');
 emit('404.html', () => {
-  ctx.prefix = '/';
+  ctx.prefix = SITE_BASE;
   return {
     title: 'Сторінку не знайдено — Socium Plus', description: 'Сторінку не знайдено.', noindex: true,
     body: `<section class="section notfound"><div class="container">
